@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
 import { default as flattenColorPalette } from "tailwindcss/lib/util/flattenColorPalette";
 
 const config = {
@@ -108,29 +109,43 @@ const config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate"), addVariablesForColors, function ({ addUtilities }: any) {
-    addUtilities({
-      '.inset-shadow-2xs': {
-        boxShadow: 'inset 0 0 2px 0 rgba(0, 0, 0, 0.05)',
-      },
-      '.inset-shadow-white\/10': {
-        boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.1)',
-      },
-      '.text-shadow': {
-        textShadow: '0 1px 2px rgba(0, 0, 0, 0.25)',
-      },
-      '.animate-reverse': {
-        animationDirection: 'reverse',
-      },
-    });
-  }],
+  plugins: [
+    tailwindcssAnimate,
+    addVariablesForColors,
+    function ({
+      addUtilities,
+    }: {
+      addUtilities: (utilities: Record<string, Record<string, string>>) => void;
+    }) {
+      addUtilities({
+        '.inset-shadow-2xs': {
+          boxShadow: 'inset 0 0 2px 0 rgba(0, 0, 0, 0.05)',
+        },
+        '.inset-shadow-white\/10': {
+          boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.1)',
+        },
+        '.text-shadow': {
+          textShadow: '0 1px 2px rgba(0, 0, 0, 0.25)',
+        },
+        '.animate-reverse': {
+          animationDirection: 'reverse',
+        },
+      });
+    },
+  ],
 } satisfies Config;
 
 // This plugin adds each Tailwind color as a global CSS variable, e.g. var(--gray-200).
-function addVariablesForColors({ addBase, theme }: any) {
-  let allColors = flattenColorPalette(theme("colors"));
-  let newVars = Object.fromEntries(
-    Object.entries(allColors).map(([key, val]) => [`--${key}`, val])
+function addVariablesForColors({
+  addBase,
+  theme,
+}: {
+  addBase: (base: Record<string, Record<string, string>>) => void;
+  theme: (path: string) => Record<string, unknown>;
+}) {
+  const allColors = flattenColorPalette(theme("colors"));
+  const newVars = Object.fromEntries(
+    Object.entries(allColors).map(([key, val]) => [`--${key}`, String(val)])
   );
 
   addBase({

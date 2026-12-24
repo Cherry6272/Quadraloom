@@ -1,25 +1,32 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Monitor, LayoutDashboard, Users } from "lucide-react"; // ✅ Lucide icons
 import Image from "next/image";
 
 // Avoid SSR hydration issues by loading react-countup on the client.
 const CountUp = dynamic(() => import("react-countup"), { ssr: false });
 
+const subscribeReducedMotion = (callback: () => void) => {
+  if (typeof window === "undefined" || !("matchMedia" in window)) return () => {};
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener?.("change", callback);
+  return () => mq.removeEventListener?.("change", callback);
+};
+
+const getReducedMotionSnapshot = () =>
+  typeof window !== "undefined" &&
+  "matchMedia" in window &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 /** Hook: respects user's motion preferences */
 function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    if (typeof window === "undefined" || !("matchMedia" in window)) return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
-    setReduced(mq.matches);
-    mq.addEventListener?.("change", onChange);
-    return () => mq.removeEventListener?.("change", onChange);
-  }, []);
-  return reduced;
+  return useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false
+  );
 }
 
 /** Utility: parse a metric like "98%", "3.8x", "$1,200+", "1.5M", "€23.4k" */

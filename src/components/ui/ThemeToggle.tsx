@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useSyncExternalStore } from "react"
 import { Moon, Sun } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -8,21 +8,28 @@ interface ThemeToggleProps {
   className?: string
 }
 
-export function ThemeToggle({ className }: ThemeToggleProps) {
-  const [isDark, setIsDark] = useState(false) // Default to false (light mode)
+const subscribeTheme = (callback: () => void) => {
+  if (typeof document === "undefined") return () => {};
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  return () => observer.disconnect();
+};
 
-  useEffect(() => {
-    // Set initial theme based on document.documentElement class after component mounts
-    setIsDark(document.documentElement.classList.contains("dark"));
-  }, []);
+const getThemeSnapshot = () =>
+  typeof document !== "undefined" &&
+  document.documentElement.classList.contains("dark");
+
+export function ThemeToggle({ className }: ThemeToggleProps) {
+  const isDark = useSyncExternalStore(subscribeTheme, getThemeSnapshot, () => false);
 
   const toggleTheme = () => {
-    const newIsDark = !isDark;
-    setIsDark(newIsDark);
-    if (newIsDark) {
-      document.documentElement.classList.add("dark");
-    } else {
+    if (isDark) {
       document.documentElement.classList.remove("dark");
+    } else {
+      document.documentElement.classList.add("dark");
     }
   };
 

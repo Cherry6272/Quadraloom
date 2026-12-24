@@ -30,16 +30,23 @@ export function AccessibilityProvider({
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
-        setMounted(true);
-        const storedFontSize = localStorage.getItem("acc-fontSize");
-        const storedHighContrast = localStorage.getItem("acc-highContrast");
-        const storedGrayscale = localStorage.getItem("acc-grayscale");
-        const storedReadableFont = localStorage.getItem("acc-readableFont");
+        let cancelled = false;
+        Promise.resolve().then(() => {
+            if (cancelled) return;
+            setMounted(true);
+            const storedFontSize = localStorage.getItem("acc-fontSize");
+            const storedHighContrast = localStorage.getItem("acc-highContrast");
+            const storedGrayscale = localStorage.getItem("acc-grayscale");
+            const storedReadableFont = localStorage.getItem("acc-readableFont");
 
-        if (storedFontSize) setFontSize(parseInt(storedFontSize));
-        if (storedHighContrast) setHighContrast(storedHighContrast === "true");
-        if (storedGrayscale) setGrayscale(storedGrayscale === "true");
-        if (storedReadableFont) setReadableFont(storedReadableFont === "true");
+            if (storedFontSize) setFontSize(parseInt(storedFontSize));
+            if (storedHighContrast) setHighContrast(storedHighContrast === "true");
+            if (storedGrayscale) setGrayscale(storedGrayscale === "true");
+            if (storedReadableFont) setReadableFont(storedReadableFont === "true");
+        });
+        return () => {
+            cancelled = true;
+        };
     }, []);
 
     useEffect(() => {
