@@ -1,6 +1,13 @@
 # CHANGELOG
 All notable changes to this project are documented here.
 
+## [2026-12-24] Feature: Board Members Section on Home Page
+- [src/components/TeamShowcaseSection.tsx]: Configured board members list with Cheran Raju and Maurya (`Board Member` role).
+- [src/components/ui/TeamShowcase.tsx]: Improved mobile responsiveness (`flex-wrap`, `gap-6`), heading semantics (`h2`), contrast, and card styling.
+- [src/app/page.tsx]: Added `<TeamShowcaseSection />` to the home page.
+- Reason: Display Cheran and Maurya as board members on the home page.
+- Related tasks/tests: Verified with `npm run lint`, `npx tsc --noEmit`, and `npx next build --webpack`.
+
 ## [2026-12-24] Security & Upgrade: Next.js 16.5.3 and React 19.3.1
 - [package.json], [package-lock.json]: Upgraded `next` (`^16.5.3`), `react` (`^19.3.1`), `react-dom` (`^19.3.1`), and `eslint-config-next` (`^16.5.3`).
 - [eslint.config.mjs]: Switched from `FlatCompat` to native ESLint 9 flat-config imports (`eslint-config-next/core-web-vitals`, `eslint-config-next/typescript`).

@@ -70,19 +70,20 @@ const TeamShowcase = React.forwardRef<HTMLDivElement, TeamShowcaseProps>(
         <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
           {/* Header Section */}
           <div className="max-w-xl mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4 text-white">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4 text-white">
               {title}
-            </h1>
-            <p className="text-white mb-8">{description}</p>
+            </h2>
+            <p className="text-white/80 mb-8">{description}</p>
             {buttonText && <Button size="lg">{buttonText}</Button>}
           </div>
 
           {/* Members Showcase Section */}
           <motion.div
-            className="w-full flex justify-center items-end -space-x-8 md:space-x-4 px-4"
+            className="w-full flex flex-wrap justify-center items-end gap-6 px-4"
             variants={containerVariants}
             initial="hidden"
-            animate="visible"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
           >
             <AnimatePresence>
               {members.map((member, index) => (
@@ -95,13 +96,13 @@ const TeamShowcase = React.forwardRef<HTMLDivElement, TeamShowcaseProps>(
                 >
                   <div
                     className={cn(
-                      "relative pt-3 md:pt-4 pb-2 px-4 rounded-lg h-[136px] md:h-[170px] flex flex-col items-center justify-between text-center overflow-hidden",
+                      "relative pt-4 pb-2 px-4 rounded-xl h-[180px] md:h-[210px] flex flex-col items-center justify-between text-center overflow-hidden border-2 border-zinc-900 dark:border-white shadow-[4px_4px_0px_0px] shadow-zinc-900 dark:shadow-white",
                       member.themeColor
                     )}
                   >
-                    <div className="relative z-10 text-white">
-                      <h3 className="font-bold text-sm md:text-base">{member.name}</h3>
-                      {member.role && <p className="text-xs md:text-sm opacity-80 mt-1">{member.role}</p>}
+                    <div className="relative z-10 text-white drop-shadow-sm">
+                      <h3 className="font-bold text-sm md:text-base tracking-wide">{member.name}</h3>
+                      {member.role && <p className="text-xs md:text-sm font-medium opacity-95 mt-0.5">{member.role}</p>}
                     </div>
                     <Image
                       src={member.imageSrc}

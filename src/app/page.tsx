@@ -1,5 +1,6 @@
 import Features from "@/components/Features";
 import HeroSectionOne from "@/components/HeroSectionOne";
+import TeamShowcaseSection from "@/components/TeamShowcaseSection";
 import { TestimonialsSection } from "@/components/ui/testimonials-with-marquee";
 import { InteractiveFAQ } from "@/components/ui/InteractiveFAQ";
 import { CreativePricing } from "@/components/ui/CreativePricing";
@@ -110,6 +111,7 @@ export default function Home() {
           description="From community management platforms to enterprise CRMs, we build high-performance digital infrastructures."
           testimonials={testimonialsData}
         />
+        <TeamShowcaseSection />
         <InteractiveFAQ />
         <section id="pricing">
           <CreativePricing
