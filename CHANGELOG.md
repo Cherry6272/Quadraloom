@@ -1,6 +1,14 @@
 # CHANGELOG
 All notable changes to this project are documented here.
 
+## [2026-12-24] Security & Upgrade: Next.js 16.5.3 and React 19.3.1
+- [package.json], [package-lock.json]: Upgraded `next` (`^16.5.3`), `react` (`^19.3.1`), `react-dom` (`^19.3.1`), and `eslint-config-next` (`^16.5.3`).
+- [eslint.config.mjs]: Switched from `FlatCompat` to native ESLint 9 flat-config imports (`eslint-config-next/core-web-vitals`, `eslint-config-next/typescript`).
+- [tsconfig.json]: Applied Next.js 16 TypeScript updates (`jsx: "react-jsx"` and `.next/dev/types/**/*.ts`).
+- [src/components/providers/AccessibilityProvider.tsx], [src/components/ui/ThemeToggle.tsx], [src/components/ui/TotallyRentResultsGoal.tsx], [src/components/ui/animated-service-card.tsx], [src/components/ui/metal-button.tsx], [src/components/ui/shader-lines.tsx], [tailwind.config.ts]: Updated hook/effect patterns and Tailwind config types to satisfy `eslint-config-next@16.5.3` (`eslint-plugin-react-hooks` v7) and TypeScript checks.
+- Reason: Resolved Vercel "Vulnerable version of Next.js detected" build failure on `next@15.5.6`.
+- Related tasks/tests: Verified with `npm run lint`, `npx tsc --noEmit`, and `npx next build --webpack`.
+
 ## [2025-11-20] Fix: MarqueeProps Type Definition
 - [src/components/ui/marquee.tsx]: Extended `React.HTMLAttributes<HTMLDivElement>` and removed `[key: string]: any` from `MarqueeProps`.
 - Reason: Resolved TypeScript `no-explicit-any` build error.

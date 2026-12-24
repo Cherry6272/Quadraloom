@@ -141,7 +141,7 @@ function addVariablesForColors({
   theme,
 }: {
   addBase: (base: Record<string, Record<string, string>>) => void;
-  theme: (path: string) => Record<string, unknown>;
+  theme: (path: string) => Parameters<typeof flattenColorPalette>[0];
 }) {
   const allColors = flattenColorPalette(theme("colors"));
   const newVars = Object.fromEntries(
