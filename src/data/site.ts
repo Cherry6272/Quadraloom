@@ -1,12 +1,17 @@
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://quadraloom-ten.vercel.app";
+
 export const siteConfig = {
   name: "QuadraLoom",
-  url: "https://quadraloom-ten.vercel.app",
+  legalName: "QuadraLoom Technologies",
+  alternateNames: ["QuadraLoom", "QuadraLoom Tech", "QuadraLoom Technologies"],
+  url: rawSiteUrl.replace(/\/+$/, ""),
   tagline: "ENGINEERING THE FUTURE OF BUSINESS.",
   headline: "Engineering the future of business.",
   supportingStatement:
     "Intelligent systems. Meaningful experiences. Measurable impact.",
   description:
-    "QuadraLoom engineers intelligent digital ecosystems, custom software, AI automation, and enterprise platforms that help businesses solve complex challenges and build what comes next.",
+    "QuadraLoom (QuadraLoom Technologies) is an enterprise technology and software engineering partner building custom software, AI automation, ERP systems, and scalable digital products.",
   displayEmail: "hello@quadraloom.com",
   enquiryRecipientEmail: "cheran6272cherry@gmail.com",
   navLinks: [

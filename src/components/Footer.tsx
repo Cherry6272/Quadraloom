@@ -88,7 +88,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-[#C7CDD4]/12 pt-8 text-xs text-[#C7CDD4]/70 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {currentYear} QuadraLoom. All rights reserved.</p>
+          <p>© {currentYear} {siteConfig.legalName} ({siteConfig.name}). All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6">
             <Link
               href="/legal/privacy-policy"

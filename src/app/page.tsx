@@ -10,16 +10,38 @@ import { ContactCTASection } from "@/components/home/ContactCTASection";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "QuadraLoom — Engineering the Future of Business",
+  title:
+    "QuadraLoom — Engineering the Future of Business | QuadraLoom Technologies",
   description: siteConfig.description,
   alternates: {
     canonical: "/",
   },
+  openGraph: {
+    title:
+      "QuadraLoom — Engineering the Future of Business | QuadraLoom Technologies",
+    description: siteConfig.description,
+    url: siteConfig.url,
+  },
 };
 
 export default function Home() {
+  const webPageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${siteConfig.url}/#webpage`,
+    url: siteConfig.url,
+    name: "QuadraLoom — Engineering the Future of Business",
+    description: siteConfig.description,
+    isPartOf: { "@id": `${siteConfig.url}/#website` },
+    about: { "@id": `${siteConfig.url}/#organization` },
+  };
+
   return (
     <main className="relative overflow-x-hidden bg-[#080A0D]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
+      />
       <HeroSection />
       <CapabilitiesIntroSection />
       <CapabilitiesSection />

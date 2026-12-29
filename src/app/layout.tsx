@@ -28,35 +28,57 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.name,
   title: {
-    default: "QuadraLoom — Engineering the Future of Business",
-    template: "%s | QuadraLoom",
+    default:
+      "QuadraLoom — Enterprise Software, AI & Digital Transformation | QuadraLoom Technologies",
+    template: "%s | QuadraLoom — QuadraLoom Technologies",
   },
   description: siteConfig.description,
   keywords: [
     "QuadraLoom",
+    "Quadraloom",
+    "QuadraLoom Tech",
+    "QuadraLoom Technologies",
     "Enterprise Software Engineering",
     "AI and Intelligent Automation",
     "Digital Product Development",
     "Business Systems and ERP",
     "Digital Transformation",
+    "Custom Enterprise Software",
   ],
+  authors: [{ name: "Cheran Raju" }, { name: siteConfig.legalName }],
+  creator: siteConfig.legalName,
+  publisher: siteConfig.name,
+  category: "Technology",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: "QuadraLoom — Engineering the Future of Business",
+    title:
+      "QuadraLoom — Enterprise Software, AI & Digital Transformation | QuadraLoom Technologies",
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "QuadraLoom — Engineering the Future of Business",
+    title:
+      "QuadraLoom — Enterprise Software, AI & Digital Transformation | QuadraLoom Technologies",
     description: siteConfig.description,
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
@@ -65,14 +87,50 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const organizationJsonLd = {
+  const organizationId = `${siteConfig.url}/#organization`;
+  const websiteId = `${siteConfig.url}/#website`;
+
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteConfig.name,
-    url: siteConfig.url,
-    email: siteConfig.displayEmail,
-    description: siteConfig.description,
-    slogan: siteConfig.tagline,
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": organizationId,
+        name: siteConfig.name,
+        legalName: siteConfig.legalName,
+        alternateName: [...siteConfig.alternateNames],
+        url: siteConfig.url,
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteConfig.url}/icon`,
+        },
+        founder: {
+          "@type": "Person",
+          name: "Cheran Raju",
+        },
+        email: siteConfig.displayEmail,
+        description: siteConfig.description,
+        slogan: siteConfig.tagline,
+        knowsAbout: [
+          "Enterprise Software Engineering",
+          "AI & Intelligent Automation",
+          "Digital Product Development",
+          "Business Systems & ERP",
+          "Digital Experience & Design",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        name: siteConfig.name,
+        alternateName: [...siteConfig.alternateNames],
+        url: siteConfig.url,
+        publisher: {
+          "@id": organizationId,
+        },
+        inLanguage: "en-US",
+      },
+    ],
   };
 
   return (
@@ -89,7 +147,7 @@ export default function RootLayout({
 
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
 
         <Navbar />

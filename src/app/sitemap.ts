@@ -3,6 +3,7 @@ import { siteConfig } from "@/data/site";
 import { projects } from "@/data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
   const staticRoutes = [
     "",
     "/about",
@@ -16,14 +17,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${siteConfig.url}${route}`,
-    changeFrequency: "monthly",
-    priority: route === "" ? 1 : 0.8,
+    lastModified: now,
+    changeFrequency: route === "" ? "weekly" : "monthly",
+    priority: route === "" ? 1.0 : route === "/services" || route === "/work" ? 0.9 : 0.8,
   }));
 
   const projectEntries: MetadataRoute.Sitemap = projects.map((project) => ({
     url: `${siteConfig.url}/work/${project.slug}`,
+    lastModified: now,
     changeFrequency: "monthly",
-    priority: 0.7,
+    priority: 0.75,
   }));
 
   return [...staticEntries, ...projectEntries];

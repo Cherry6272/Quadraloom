@@ -3,7 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { projects } from "@/data/projects";
+import { siteConfig } from "@/data/site";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -39,8 +41,29 @@ export default async function ProjectCaseStudyPage({
     notFound();
   }
 
+  const caseStudySchema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: `${project.name} — ${project.serviceCategory}`,
+    description: project.overview,
+    creator: { "@id": `${siteConfig.url}/#organization` },
+    url: `${siteConfig.url}/work/${project.slug}`,
+    about: project.industry,
+  };
+
   return (
     <main className="bg-[#080A0D] pt-32 pb-24 lg:pt-40">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Work", path: "/work" },
+          { name: project.name, path: `/work/${project.slug}` },
+        ]}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudySchema) }}
+      />
       <div className="mx-auto max-w-6xl px-6 lg:px-8 space-y-14">
         <div className="space-y-6">
           <Link

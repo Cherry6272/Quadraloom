@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { CornerTicks } from "@/components/ArchitecturalElements";
 import { capabilities } from "@/data/capabilities";
+import { siteConfig } from "@/data/site";
 import { Reveal } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
@@ -14,8 +16,32 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
+  const servicesSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "QuadraLoom Technologies Engineering Capabilities",
+    itemListElement: capabilities.map((cap, idx) => ({
+      "@type": "Service",
+      position: idx + 1,
+      name: cap.title,
+      description: cap.summary,
+      provider: { "@id": `${siteConfig.url}/#organization` },
+      url: `${siteConfig.url}/services#${cap.slug}`,
+    })),
+  };
+
   return (
     <main className="bg-[#080A0D]">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ]}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesSchema) }}
+      />
       <PageHero
         eyebrow="Capabilities & Services"
         title="Engineering capabilities built for operational leverage."

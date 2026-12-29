@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, ShieldCheck, Layers } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { ContactEnquiryForm } from "@/components/ContactEnquiryForm";
 import { siteConfig } from "@/data/site";
 
@@ -14,6 +15,12 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main className="bg-[#080A0D]">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ]}
+      />
       <PageHero
         eyebrow="Contact & Project Enquiries"
         title="Have a complex challenge? Let's engineer the solution."

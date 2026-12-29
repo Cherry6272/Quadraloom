@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { WorkPortfolioClient } from "@/components/work/WorkPortfolioClient";
 
 export const metadata: Metadata = {
@@ -12,6 +13,12 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <main className="bg-[#080A0D]">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Work", path: "/work" },
+        ]}
+      />
       <PageHero
         eyebrow="Selected Work"
         title="Production systems engineered for real business operations."

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { industries } from "@/data/industries";
 import { Reveal } from "@/components/MotionPrimitives";
 
@@ -15,6 +16,12 @@ export const metadata: Metadata = {
 export default function IndustriesPage() {
   return (
     <main className="bg-[#080A0D]">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Industries", path: "/industries" },
+        ]}
+      />
       <PageHero
         eyebrow="Industries"
         title="Software engineered around real sector constraints."

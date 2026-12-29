@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { approachStages } from "@/data/approach";
 import { CornerTicks, SectionEyebrow } from "@/components/ArchitecturalElements";
 import { FounderMessageSection } from "@/components/home/FounderMessageSection";
@@ -40,6 +41,12 @@ const principles = [
 export default function AboutPage() {
   return (
     <main className="bg-[#080A0D]">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ]}
+      />
       <PageHero
         eyebrow="About QuadraLoom"
         title="We engineer intelligent digital ecosystems built to endure."

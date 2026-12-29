@@ -49,8 +49,9 @@ export function CapabilitiesIntroSection() {
                 Built for complexity at every stage of growth.
               </h2>
               <p className="text-base leading-relaxed text-[#E8EBEF]/80">
-                QuadraLoom engineers intelligent digital ecosystems that help
-                businesses solve complex challenges and build what comes next.
+                QuadraLoom Technologies (QuadraLoom) engineers intelligent
+                digital ecosystems that help businesses solve complex challenges
+                and build what comes next.
               </p>
 
               {/* Architectural Stack Schematic */}

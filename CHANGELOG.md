@@ -1,6 +1,12 @@
 # CHANGELOG
 All notable changes to this project are documented here.
 
+## [2026-12-29] SEO: Brand Entity Optimization & Structured Data
+- [src/data/site.ts], [src/app/layout.tsx], [src/app/page.tsx]: Added `NEXT_PUBLIC_SITE_URL` canonical support, `QuadraLoom` / `QuadraLoom Tech` / `QuadraLoom Technologies` brand entity signals, `googleBot` rich-snippet directives, and `@graph` `Organization` + `WebSite` + `WebPage` JSON-LD.
+- [src/app/manifest.ts], [src/app/icon.tsx], [src/app/sitemap.ts]: Added web app manifest, dynamic `64x64` QuadraLoom brand icon, and priority-weighted XML sitemap with `lastModified`.
+- [src/components/BreadcrumbJsonLd.tsx], [src/app/about/page.tsx], [src/app/services/page.tsx], [src/app/work/page.tsx], [src/app/work/[slug]/page.tsx], [src/app/industries/page.tsx], [src/app/contact/page.tsx], [src/components/home/CapabilitiesIntroSection.tsx], [src/components/Footer.tsx]: Added `BreadcrumbList`, `Service`, and `CreativeWork` structured data alongside natural `QuadraLoom Technologies` brand copy.
+- Related tasks/tests: Verified with `npm run lint`, `npx tsc --noEmit`, `npx next build --webpack`, and live HTTP checks against `next start`.
+
 ## [2026-12-29] Polish: Page Transitions, OpenGraph Image & ARIA Tabs
 - [src/app/template.tsx]: Added reduced-motion-aware Framer Motion page transitions across App Router routes.
 - [src/app/opengraph-image.tsx]: Added dynamic `next/og` OpenGraph preview image (`1200x630`) matching the Deep Obsidian & Platinum Silver brand system.
