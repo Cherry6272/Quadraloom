@@ -1,6 +1,11 @@
 # CHANGELOG
 All notable changes to this project are documented here.
 
+## [2026-12-29] Update: Work Status Bar, Active Container & Innomentis Case Study
+- [src/data/projects.ts], [src/data/industries.ts]: Replaced SSN Music with Innomentis (EdTech learning platform with integrated e-commerce for educational products and inventions) and added `status` metadata (`In Production` / `Managed Platform`) to all 6 projects.
+- [src/components/work/WorkPortfolioClient.tsx], [src/components/home/SelectedWorkSection.tsx], [src/app/work/[slug]/page.tsx]: Implemented the live Work Status Bar (status indicator, active counts, and status filters) and interactive Active Project Container (`Inspect` / next-previous switching), plus generated [innomentis_edtech.jpg](public/assets/innomentis_edtech.jpg).
+- Related tasks/tests: Verified with `npm run lint`, `npx tsc --noEmit`, and `npx next build --webpack`.
+
 ## [2026-12-29] SEO: Brand Entity Optimization & Structured Data
 - [src/data/site.ts], [src/app/layout.tsx], [src/app/page.tsx]: Added `NEXT_PUBLIC_SITE_URL` canonical support, `QuadraLoom` / `QuadraLoom Tech` / `QuadraLoom Technologies` brand entity signals, `googleBot` rich-snippet directives, and `@graph` `Organization` + `WebSite` + `WebPage` JSON-LD.
 - [src/app/manifest.ts], [src/app/icon.tsx], [src/app/sitemap.ts]: Added web app manifest, dynamic `64x64` QuadraLoom brand icon, and priority-weighted XML sitemap with `lastModified`.

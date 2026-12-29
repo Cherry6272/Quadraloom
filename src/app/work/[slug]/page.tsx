@@ -78,6 +78,9 @@ export default async function ProjectCaseStudyPage({
             <span>{project.industry}</span>
             <span aria-hidden="true">/</span>
             <span>{project.serviceCategory}</span>
+            <span className="border border-[#C7CDD4]/25 bg-[#11151A] px-2.5 py-0.5 text-[10px] text-white">
+              {project.status}
+            </span>
           </div>
 
           <h1 className="font-heading text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">

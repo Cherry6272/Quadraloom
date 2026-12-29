@@ -1,8 +1,11 @@
+export type ProjectStatus = "In Production" | "Managed Platform";
+
 export interface ProjectItem {
   slug: string;
   name: string;
   industry: string;
   serviceCategory: string;
+  status: ProjectStatus;
   shortDescription: string;
   image: string;
   imageAlt: string;
@@ -19,6 +22,7 @@ export const projects: ProjectItem[] = [
     name: "Sobha",
     industry: "Real Estate",
     serviceCategory: "Business Systems & ERP",
+    status: "In Production",
     shortDescription:
       "Community management platform designed to connect residents, property services, and operational workflows.",
     image: "/assets/sobha_community.png",
@@ -45,6 +49,7 @@ export const projects: ProjectItem[] = [
     name: "MDJ Global",
     industry: "Retail and Inventory",
     serviceCategory: "Business Systems & ERP",
+    status: "In Production",
     shortDescription:
       "Inventory and workforce operations platform engineered to simplify stock tracking and employee coordination.",
     image: "/assets/mdj_warehouse.png",
@@ -71,6 +76,7 @@ export const projects: ProjectItem[] = [
     name: "SNV Industries",
     industry: "Manufacturing",
     serviceCategory: "Digital Experience & Design",
+    status: "Managed Platform",
     shortDescription:
       "Corporate digital presence and industrial portfolio crafted to communicate manufacturing capability clearly.",
     image: "/assets/snv_machinery.png",
@@ -97,6 +103,7 @@ export const projects: ProjectItem[] = [
     name: "Matrix Realty",
     industry: "Real Estate",
     serviceCategory: "Digital Experience & Design",
+    status: "In Production",
     shortDescription:
       "Multi-dimensional real estate web portfolio infrastructure built for structured property presentation.",
     image: "/assets/matrix_architecture.png",
@@ -123,6 +130,7 @@ export const projects: ProjectItem[] = [
     name: "The Server Factory",
     industry: "Technology and Infrastructure",
     serviceCategory: "Enterprise Software Engineering",
+    status: "Managed Platform",
     shortDescription:
       "Enterprise CRM and commerce system built and managed for streamlined operational control.",
     image: "/assets/tsf_crm.png",
@@ -145,29 +153,30 @@ export const projects: ProjectItem[] = [
       "Verified architectural summary. Specific infrastructure benchmarks and internal operational figures are withheld unless formally verified.",
   },
   {
-    slug: "ssn-music",
-    name: "SSN Music",
+    slug: "innomentis",
+    name: "Innomentis",
     industry: "Education",
     serviceCategory: "Digital Product Development",
+    status: "In Production",
     shortDescription:
-      "Interactive digital brand experience crafted to help audiences experience audio and music visually.",
-    image: "/assets/ssn_acoustics.png",
-    imageAlt: "SSN Music visual audio brand experience preview",
+      "EdTech learning platform integrated with e-commerce for educational products and original inventions.",
+    image: "/assets/innomentis_edtech.jpg",
+    imageAlt: "Innomentis EdTech platform and invention e-commerce preview",
     overview:
-      "A visual digital brand experience engineered so listeners and clients can engage with musical identity through responsive web design.",
+      "A unified EdTech platform and e-commerce storefront engineered to combine digital learning workflows with direct commerce for Innomentis' educational products and inventions.",
     context:
-      "Creative and acoustic brands require expressive digital touchpoints that translate sound and atmosphere into intuitive web interactions.",
+      "EdTech innovators developing original educational products and inventions need one connected ecosystem that bridges curriculum discovery with seamless e-commerce fulfillment.",
     scope: [
-      "Interactive brand experience design",
-      "Audio-visual presentation architecture",
-      "Frontend interaction engineering",
+      "EdTech platform architecture",
+      "E-commerce storefront for products & inventions",
+      "Unified learner & customer experience",
     ],
     deliverables: [
-      "Custom digital brand flagship",
-      "Interactive media presentation",
-      "Responsive performance optimization",
+      "Custom EdTech web platform",
+      "Integrated product & invention e-commerce catalog",
+      "Responsive multi-device shopping and learning flows",
     ],
     caseStudyNote:
-      "Verified architectural summary. Detailed engagement figures and production notes will be added as verified case-study data becomes available.",
+      "Verified architectural summary. Detailed adoption figures and technical benchmarks will be published once approved for disclosure.",
   },
 ];

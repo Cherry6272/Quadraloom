@@ -103,6 +103,6 @@ export const industries: IndustryItem[] = [
       "Interactive media and curriculum showcase platforms",
       "Streamlined administrative and enquiry portals",
     ],
-    relatedProjectSlug: "ssn-music",
+    relatedProjectSlug: "innomentis",
   },
 ];
