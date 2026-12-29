@@ -1,15 +1,13 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from "@playwright/test";
 
-test('Contact page should not have blinking dots or black background', async ({ page }) => {
-  await page.goto('/contact');
+test("Contact enquiry validation works without fake success", async ({ page }) => {
+  await page.goto("/contact");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Have a complex challenge?"
+  );
 
-  // Wait for the page to load and any animations to settle
-  await page.waitForLoadState('networkidle');
-
-  // Take a screenshot of the entire page
-  await page.screenshot({ path: 'e2e/screenshots/contact-page.png', fullPage: true });
-
-  // You can add visual assertions here if you have a baseline image
-  // For example:
-  // expect(await page.screenshot()).toMatchSnapshot('contact-page.png');
+  await page.getByRole("button", { name: "Prepare Project Enquiry" }).click();
+  await expect(page.getByRole("alert")).toContainText(
+    "Please correct the highlighted fields."
+  );
 });

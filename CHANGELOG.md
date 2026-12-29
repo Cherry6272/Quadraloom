@@ -1,11 +1,30 @@
 # CHANGELOG
 All notable changes to this project are documented here.
 
-## [2026-12-24] Feature: Board Members Section on Home Page
-- [src/components/TeamShowcaseSection.tsx]: Configured board members list with Cheran Raju and Maurya (`Board Member` role).
+## [2026-12-29] Polish: Page Transitions, OpenGraph Image & ARIA Tabs
+- [src/app/template.tsx]: Added reduced-motion-aware Framer Motion page transitions across App Router routes.
+- [src/app/opengraph-image.tsx]: Added dynamic `next/og` OpenGraph preview image (`1200x630`) matching the Deep Obsidian & Platinum Silver brand system.
+- [src/components/Navbar.tsx], [src/components/home/CapabilitiesIntroSection.tsx], [src/components/home/ApproachSection.tsx], [src/components/home/IndustriesSection.tsx]: Added `aria-current="page"`, auto-close mobile drawer on route change, and complete `role="tabpanel"` / `aria-controls` / `aria-labelledby` wiring.
+- Related tasks/tests: Verified with `npm run lint`, `npx tsc --noEmit`, `npx next build --webpack`, and live HTTP checks against `next start`.
+
+## [2026-12-28] Feature: From the Founder Message Section
+- [src/components/home/FounderMessageSection.tsx]: Added an architectural "From the Founder" section featuring Cheran Raju's verified founder statement (`Founder, QuadraLoom`).
+- [src/app/page.tsx], [src/app/about/page.tsx], [src/components/home/ContactCTASection.tsx]: Integrated `<FounderMessageSection />` into both the Homepage (`06`) and About page (`02`), updating the Contact CTA eyebrow index to `07`.
+- Related tasks/tests: Verified with `npm run lint`, `npx tsc --noEmit`, and `npx next build --webpack`.
+
+## [2026-12-28] Redesign: QuadraLoom Enterprise Brand System & Website Transformation
+- [src/app/globals.css], [src/app/layout.tsx], [src/components/ArchitecturalElements.tsx]: Implemented Deep Obsidian (`#080A0D`), Graphite (`#11151A`), Carbon (`#191F26`), Platinum Silver (`#C7CDD4`), Silver Mist (`#E8EBEF`), and Pure White (`#FFFFFF`) palette, platinum card depth, corner ticks, `Space Grotesk` / `Inter` / `IBM Plex Mono` typography, SEO metadata, and Organization JSON-LD.
+- [src/components/BrandLogo.tsx], [src/components/Navbar.tsx], [src/components/Footer.tsx]: Retained original QuadraLoom logo geometry; built scroll-adaptive fixed header (`Home`, `About`, `Services`, `Work`, `Industries`, `Contact` + `Discuss a Project`) with mobile drawer and clean corporate footer.
+- [src/components/HeroLoomCanvas.tsx], [src/components/home/*], [src/app/page.tsx]: Created Three.js brushed-platinum interwoven 3D sculpture for the Hero and built interactive, architectural homepage sections (Hero + discipline strip, interactive Enterprise/Startup track switcher, bento Capabilities with SVG schematics, Selected Work cards, interactive 5-stage Approach inspector, interactive Industries blueprint matrix, and Contact CTA; Leadership/Board omitted per user preference; SaaS pricing removed).
+- [src/app/about/page.tsx], [src/app/services/page.tsx], [src/app/work/page.tsx], [src/app/work/[slug]/page.tsx], [src/app/industries/page.tsx], [src/app/contact/page.tsx], [src/app/api/contact/route.ts]: Built consistent inner pages, filterable Work portfolio, 6 static case-study template routes, server-validated mailto + copyable enquiry handoff (`hello@quadraloom.com` / `cheran6272cherry@gmail.com`), and legal pages (`/legal/privacy-policy`, `/legal/tos`).
+- [src/app/products/page.tsx], [src/app/blog/page.tsx], [src/app/sitemap.ts], [src/app/robots.ts]: Added permanent redirects for `/products` -> `/work` and `/blog` -> `/about`, plus XML sitemap and robots configuration.
+- Related tasks/tests: Verified with `npm run lint`, `npx tsc --noEmit`, and `npx next build --webpack`.
+
+## [2026-12-24] Feature: Leadership & Board Section on Home Page
+- [src/components/TeamShowcaseSection.tsx]: Configured leadership/board members list with Cheran Raju (`Founder`) and Maurya (`Board of Directors`).
 - [src/components/ui/TeamShowcase.tsx]: Improved mobile responsiveness (`flex-wrap`, `gap-6`), heading semantics (`h2`), contrast, and card styling.
 - [src/app/page.tsx]: Added `<TeamShowcaseSection />` to the home page.
-- Reason: Display Cheran and Maurya as board members on the home page.
+- Reason: Display Cheran (Founder) and Maurya (Board of Directors) on the home page.
 - Related tasks/tests: Verified with `npm run lint`, `npx tsc --noEmit`, and `npx next build --webpack`.
 
 ## [2026-12-24] Security & Upgrade: Next.js 16.5.3 and React 19.3.1

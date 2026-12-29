@@ -3,13 +3,13 @@ import { TeamShowcase, TeamMember } from "@/components/ui/TeamShowcase";
 const boardMembers: TeamMember[] = [
   {
     name: "CHERAN RAJU",
-    role: "Board Member",
+    role: "Founder",
     imageSrc: "/assets/team-4.png",
     themeColor: "bg-amber-600",
   },
   {
     name: "MAURYA",
-    role: "Board Member",
+    role: "Board of Directors",
     imageSrc: "/assets/team-2.png",
     themeColor: "bg-blue-600",
   },
@@ -18,8 +18,8 @@ const boardMembers: TeamMember[] = [
 export default function TeamShowcaseSection() {
   return (
     <TeamShowcase
-      title="Board Members"
-      description="Meet the board members guiding QuadraLoom's vision, engineering, and product strategy."
+      title="Leadership & Board"
+      description="Meet the leadership guiding QuadraLoom's vision, engineering, and product strategy."
       members={boardMembers}
     />
   );

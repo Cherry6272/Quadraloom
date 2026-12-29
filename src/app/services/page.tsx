@@ -1,89 +1,108 @@
-import React from 'react';
-import {
-  ServiceCarousel,
-  type Service,
-} from "@/components/ui/animated-service-card";
-import CTAWithVerticalMarquee from "@/components/ui/cta-with-text-marquee";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight, Check } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
+import { CornerTicks } from "@/components/ArchitecturalElements";
+import { capabilities } from "@/data/capabilities";
+import { Reveal } from "@/components/MotionPrimitives";
 
-// Define the data for the services
-const services: Service[] = [
-  {
-    number: "001",
-    title: "Agentic Automations",
-    description:
-      "Deploy autonomous AI agents to automate complex workflows and decision-making.",
-    icon: "Bot",
-    gradient: "from-violet-900 to-violet-600",
-    bgImageSrc: "/assets/service_automations.png",
-  },
-  {
-    number: "002",
-    title: "Mobile Apps",
-    description:
-      "Native and cross-platform mobile applications that users love.",
-    icon: "Smartphone",
-    gradient: "from-indigo-900 to-indigo-600",
-    bgImageSrc: "/assets/service_mobile.png",
-  },
-  {
-    number: "003",
-    title: "UI/UX Design",
-    description:
-      "Intuitive and engaging user interfaces designed for seamless user experiences.",
-    icon: "Palette",
-    gradient: "from-blue-900 to-blue-600",
-    bgImageSrc: "/assets/service_design.png",
-  },
-  {
-    number: "004",
-    title: "Development",
-    description:
-      "Beautiful and functional websites built with purpose and precision.",
-    icon: "Code",
-    gradient: "from-green-900 to-green-600",
-    bgImageSrc: "/assets/service_development.png",
-  },
-  {
-    number: "005",
-    title: "LLM Optimisation",
-    description:
-      "Ensure your brand ranks high on AI search engines like Perplexity and ChatGPT.",
-    icon: "Megaphone",
-    gradient: "from-yellow-900 to-yellow-600",
-    bgImageSrc: "/assets/service_llm.png",
-  },
-  {
-    number: "006",
-    title: "Branding",
-    description:
-      "We craft logos and brand systems that leave a lasting impression.",
-    icon: "Palette",
-    gradient: "from-orange-900 to-orange-600",
-    bgImageSrc: "/assets/service_branding.png",
-  },
-  {
-    number: "007",
-    title: "SEO Optimization",
-    description:
-      "Get found faster with tailored SEO strategies backed by real data.",
-    icon: "Search",
-    gradient: "from-red-900 to-red-600",
-    bgImageSrc: "/assets/service_seo.png",
-  },
-];
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "Explore QuadraLoom's five core capabilities: Enterprise Software Engineering, AI & Intelligent Automation, Digital Product Development, Business Systems & ERP, and Digital Experience & Design.",
+  alternates: { canonical: "/services" },
+};
 
 export default function ServicesPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between">
-      <div className="relative z-10 w-full flex flex-col items-center justify-center pt-24 pb-12">
-        <div className="text-left w-full max-w-6xl mb-12 px-4">
-          <h1 className="text-6xl font-bold tracking-tighter">Services.</h1>
-        </div>
-        <ServiceCarousel services={services} />
-      </div>
-      <div className="w-full relative z-10">
-        <CTAWithVerticalMarquee />
-      </div>
+    <main className="bg-[#080A0D]">
+      <PageHero
+        eyebrow="Capabilities & Services"
+        title="Engineering capabilities built for operational leverage."
+        description="From custom enterprise platforms and AI automation to customer-facing digital products, every engagement is engineered for clarity, speed, and long-term reliability."
+      />
+
+      <section className="divide-y divide-[#C7CDD4]/15 border-b border-[#C7CDD4]/15">
+        {capabilities.map((cap, idx) => (
+          <article
+            key={cap.slug}
+            id={cap.slug}
+            className={idx % 2 === 0 ? "bg-[#080A0D] py-16 lg:py-24" : "bg-[#11151A] py-16 lg:py-24"}
+          >
+            <div className="mx-auto max-w-7xl px-6 lg:px-8">
+              <Reveal>
+                <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+                  <div className="lg:col-span-5 space-y-4">
+                    <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C7CDD4]">
+                      {`${cap.index} // ${cap.shortTitle}`}
+                    </p>
+                    <h2 className="font-heading text-3xl font-semibold text-white sm:text-4xl">
+                      {cap.title}
+                    </h2>
+                    <p className="text-base leading-relaxed text-[#E8EBEF]/85">
+                      {cap.summary}
+                    </p>
+                    <p className="border-l-2 border-[#C7CDD4]/40 pl-4 font-mono text-xs leading-relaxed text-[#C7CDD4]">
+                      {cap.audienceFit}
+                    </p>
+                  </div>
+
+                  <div className="lg:col-span-7 space-y-8">
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                      <div className="platinum-card relative p-6 space-y-2">
+                        <CornerTicks />
+                        <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#C7CDD4]">
+                          Business Challenge
+                        </h3>
+                        <p className="text-sm leading-relaxed text-[#E8EBEF]/85">
+                          {cap.businessProblem}
+                        </p>
+                      </div>
+
+                      <div className="platinum-card relative p-6 space-y-2">
+                        <CornerTicks />
+                        <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#C7CDD4]">
+                          Engineering Approach
+                        </h3>
+                        <p className="text-sm leading-relaxed text-[#E8EBEF]/85">
+                          {cap.engineeringApproach}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="border border-[#C7CDD4]/15 bg-[#080A0D]/70 p-6 space-y-4">
+                      <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#C7CDD4]">
+                        Key Deliverables
+                      </h3>
+                      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        {cap.deliverables.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5 text-sm text-[#E8EBEF]/90"
+                          >
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#C7CDD4]" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <Link
+                        href="/contact"
+                        className="inline-flex items-center gap-2 border border-[#C7CDD4]/40 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-[#080A0D]"
+                      >
+                        <span>Discuss {cap.shortTitle}</span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+          </article>
+        ))}
+      </section>
     </main>
   );
 }

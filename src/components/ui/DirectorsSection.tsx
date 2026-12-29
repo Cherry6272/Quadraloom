@@ -49,7 +49,7 @@ export default function DirectorsSection() {
 
         {/* Directors Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {directors.map((director, index) => {
+          {directors.map((director) => {
             if (director.featured) {
               return (
                 <div
